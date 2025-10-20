@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Sadto - Book Now</title>
+
+    <link rel="stylesheet" href="visual/css/style.css">
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:ital,wght@0,100..900;1,100..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="pics/logo.png" alt="Studio Sadto" style="height: 60px; width: auto;">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="services.html">Services</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="booking-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="booking-card p-5">
+                        <h2 class="text-center mb-4">Book Your Photo Session</h2>
+                        <p class="text-center text-muted mb-5">Fill out the form below to reserve your Photo Corner experience!</p>
+
+                        <div id="successMessage" class="alert alert-success d-none" role="alert">
+                            <h4 class="alert-heading">Thank you for your booking!</h4>
+                            <p id="successDetails"></p>
+                            <hr>
+                            <p class="mb-2">We will contact you within 24 hours to confirm your reservation.</p>
+                            <div class="mt-3">
+                            <button onclick="resetForm()" class="btn btn-primary" style="background-color:#ff4500; border-color:#ff4500; color:#fff;">Make Another Booking</button>
+                              <a href="index.html" class="btn btn-outline-primary" style="border-color:#ff4500; color:#ff4500;" onmouseover="this.style.backgroundColor='#ff4500'; this.style.color='#fff';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#ff4500';">Return Home</a>
+                            </div>
+                        </div>
+
+                        <form id="bookingForm">
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label for="fullName" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="fullName" name="fullName" required>
+                                    <div class="invalid-feedback">Please enter your full name.</div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                    <div class="invalid-feedback">Please enter your phone number.</div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="eventDate" class="form-label">Event Date *</label>
+                                    <input type="date" class="form-control" id="eventDate" name="eventDate" required>
+                                    <div class="invalid-feedback">Please select a future date.</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="eventType" class="form-label">Event Type *</label>
+                                <select class="form-select" id="eventType" name="eventType" required>
+                                    <option value="">Select event type...</option>
+                                    <option value="Wedding">Wedding</option>
+                                    <option value="Birthday">Birthday Party</option>
+                                    <option value="Corporate">Corporate Event</option>
+                                    <option value="Graduation">Graduation</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <div class="invalid-feedback">Please select an event type.</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Select Package *</label>
+                                <div class="packages-selection">
+                                    <div class="package-option mb-3">
+                                        <input type="radio" class="form-check-input" id="packageA" name="package" value="Package A - PHP 7,000" required>
+                                        <label class="form-check-label package-label" for="packageA">
+                                            <div class="package-details">
+                                                <h5 class="mb-2">PACKAGE A</h5>
+                                                <p class="rate text-danger fw-bold mb-1">PHP 7,000</p>
+                                                <p class="details small mb-0">3 hours of service • 40 sets of printed strips with softcopies</p>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="package-option mb-3">
+                                        <input type="radio" class="form-check-input" id="packageB" name="package" value="Package B - PHP 12,000">
+                                        <label class="form-check-label package-label" for="packageB">
+                                            <div class="package-details">
+                                                <h5 class="mb-2">PACKAGE B</h5>
+                                                <p class="rate text-danger fw-bold mb-1">PHP 12,000</p>
+                                                <p class="details small mb-0">5 hours of service • 80 sets of printed strips with softcopies</p>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="package-option mb-3">
+                                        <input type="radio" class="form-check-input" id="packageC" name="package" value="Package C - PHP 15,000">
+                                        <label class="form-check-label package-label" for="packageC">
+                                            <div class="package-details">
+                                                <h5 class="mb-2">PACKAGE C</h5>
+                                                <p class="rate text-danger fw-bold mb-1">PHP 15,000</p>
+                                                <p class="details small mb-0">8 hours of service • 150 sets of printed strips with softcopies</p>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="invalid-feedback">Please select a package.</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="venue" class="form-label">Event Venue/Location *</label>
+                                <input type="text" class="form-control" id="venue" name="venue" required>
+                                <div class="invalid-feedback">Please enter the event venue.</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="additionalInfo" class="form-label">Additional Information</label>
+                                <textarea class="form-control" id="additionalInfo" name="additionalInfo" rows="4" placeholder="Any special requests or questions?"></textarea>
+                            </div>
+
+                            <div class="text-center">
+<button type="submit" class="btn btn-primary btn-lg book-btn px-5" style="background-color:#ff4500; border-color:#ff4500; color:#fff;">Submit Booking</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 footer-left">
+               
+                </div>
+                
+                <div class="col-md-6 footer-right text-md-end">
+                    <h3 class="h5 mb-3">Follow us</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61579678679433" target="_blank" class="text-white text-decoration-none me-3">Facebook</a>
+                        <a href="#" target="_blank" class="text-white text-decoration-none">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom text-center pt-3 mt-3 border-top border-light">
+                <p class="mb-0">© 2025 PHOTO CORNER - All rights reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
